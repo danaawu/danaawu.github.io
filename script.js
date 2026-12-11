@@ -120,6 +120,7 @@
       const slug=location.hash.slice(1).toLowerCase();
       const match=detailViews.find(s=>s.dataset.detailView===slug);
       overview.hidden=!!match;
+      if(slug!=='class-montage')document.querySelector('#videography-video-frame video')?.pause();
       detailViews.forEach(s=>{s.hidden=s!==match;});
       if(match)document.title=`${match.querySelector('h2')?.textContent||'Work'} · Dana Wu`;
       else document.title='My Work · Dana Wu';
@@ -162,7 +163,7 @@
     if(montageFrame && montageUrl && !/^javascript:/i.test(montageUrl)) {
       const vid=document.createElement('video');
       vid.controls=true;vid.playsInline=true;vid.preload='metadata';
-      vid.src=montageUrl;
+      vid.src=montageUrl;vid.poster='assets/videography/class-montage-poster.jpg';
       vid.addEventListener('loadedmetadata',()=>{if(montagePlaceholder)montagePlaceholder.hidden=true;});
       vid.addEventListener('error',()=>{vid.remove();if(montagePlaceholder)montagePlaceholder.hidden=false;});
       montageFrame.appendChild(vid);

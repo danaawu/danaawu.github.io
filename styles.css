@@ -450,3 +450,23 @@ main { flex:1; width:100%; }
 @media(max-width:700px){.media-category-grid{gap:15px;}.media-category-card{padding:7px 7px 17px;}.media-category-image{height:clamp(145px,37vw,240px);}.media-category-number{font-size:.54rem;letter-spacing:.11em;}.media-category-title{font-size:1.55rem;}.media-category-cta{font-size:.54rem;letter-spacing:.06em;}.media-tabs a{min-width:100px;font-size:.68rem;}.offpath-essay{margin-top:32px;padding:28px 20px;}.offpath-essay p:not(.offpath-kicker){font-size:1rem;}.class-video-topline{font-size:.55rem;}}
 @media(max-width:450px){.media-category-grid{grid-template-columns:1fr;max-width:350px;}.media-category-image{height:225px;}.media-category-title{font-size:2rem;}}
 @media(prefers-reduced-motion:reduce){.media-category-card{transition:none;}}
+
+/* PHOTOS & VIDEOS — each video is a standalone project, preserving approved editorial colors. */
+.work-card-grid-three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1240px;margin-inline:auto;}
+.video-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1010px;margin:24px auto 42px;gap:26px;}
+.video-project-tile{padding:12px 12px 25px;}
+.video-project-link{display:flex;flex-direction:column;color:inherit;text-decoration:none;text-align:center;height:100%;}
+.video-project-tile .project-image{aspect-ratio:16/10;}
+.video-project-tile .project-image img{object-fit:cover;}
+.video-project-tile h3{font-size:clamp(1.6rem,2.4vw,2.4rem);margin:9px 0;}
+.video-project-tile .video-project-kicker{font:700 .65rem/1.4 var(--sans);letter-spacing:.15em;color:#946966;margin:18px 0 0;}
+.video-project-tile p:not(.video-project-kicker){font:500 1.01rem/1.55 var(--body-serif);margin:0 8px 15px;}
+.video-project-link .m6-view-cta{margin-top:auto;}
+.video-project-link:focus-visible{outline:3px solid #7BAFD4;outline-offset:5px;}
+.video-project-tabs{margin-top:17px;margin-bottom:26px;}
+.video-project-tabs a{min-width:175px;}
+.class-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.class-video-placeholder{position:absolute;inset:0;}
+.class-video-feature .class-video-after-note{font-size:.95rem;margin:19px 0 0;text-align:center;}
+@media(max-width:950px){.work-card-grid-three{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.work-card-grid-three,.video-project-grid{grid-template-columns:1fr;max-width:420px;gap:17px;}.video-project-tabs a{min-width:0;flex:1;font-size:.62rem;letter-spacing:.08em;padding:12px 8px;}}
