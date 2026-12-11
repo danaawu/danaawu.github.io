@@ -210,20 +210,5 @@
     }else{
       linkedIn?.addEventListener('click',ev=>{ev.preventDefault();message.textContent='LinkedIn profile link is not set yet. Add your URL to site-config.js.';});
     }
-    form?.addEventListener('submit',ev=>{
-      ev.preventDefault();
-      if(!config.contactEmail||!/^\S+@\S+\.\S+$/.test(config.contactEmail)) {
-        message.textContent='Contact email is not configured yet. Add your email address to site-config.js before publishing.';
-        return;
-      }
-      const data=new FormData(form);
-      const name=String(data.get('name')||'').trim();
-      const email=String(data.get('email')||'').trim();
-      const body=String(data.get('message')||'').trim();
-      const subject=encodeURIComponent(`Portfolio inquiry from ${name}`);
-      const mailBody=encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${body}`);
-      message.textContent='Your email app should open with a draft. Please press Send there to actually send the message.';
-      window.location.href=`mailto:${config.contactEmail}?subject=${subject}&body=${mailBody}`;
-    });
   }
 })();
