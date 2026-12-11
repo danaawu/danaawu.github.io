@@ -127,6 +127,34 @@
     }
     window.addEventListener('hashchange',changeWorkRoute);changeWorkRoute();
 
+    // Photography lightbox: every photograph is viewable full-size without cropping.
+    const photoLinks=[...document.querySelectorAll('[data-photo-full]')];
+    const photoDialog=document.getElementById('photography-lightbox');
+    const photoLarge=document.getElementById('photography-lightbox-image');
+    const photoCounter=document.getElementById('photography-lightbox-count');
+    let activePhoto=0;
+    function showPhoto(index){
+      if(!photoLinks.length||!photoLarge)return;
+      activePhoto=(index+photoLinks.length)%photoLinks.length;
+      const target=photoLinks[activePhoto];
+      photoLarge.src=target.dataset.photoFull;
+      photoLarge.alt=target.dataset.photoAlt || target.querySelector('img')?.alt || 'Enlarged photograph';
+      if(photoCounter)photoCounter.textContent=`${String(activePhoto+1).padStart(2,'0')} / ${String(photoLinks.length).padStart(2,'0')}`;
+    }
+    photoLinks.forEach((link,index)=>link.addEventListener('click',event=>{
+      if(!photoDialog || typeof photoDialog.showModal!=='function')return; // ordinary image links remain a fallback
+      event.preventDefault();showPhoto(index);
+      if(!photoDialog.open)photoDialog.showModal();
+    }));
+    document.getElementById('photography-lightbox-close')?.addEventListener('click',()=>photoDialog?.close());
+    photoDialog?.querySelectorAll('[data-photo-direction]').forEach(button=>button.addEventListener('click',()=>showPhoto(activePhoto+(button.dataset.photoDirection==='next'?1:-1))));
+    photoDialog?.addEventListener('click',event=>{if(event.target===photoDialog)photoDialog.close();});
+    document.addEventListener('keydown',event=>{
+      if(!photoDialog?.open)return;
+      if(event.key==='ArrowRight'){showPhoto(activePhoto+1);event.preventDefault();}
+      else if(event.key==='ArrowLeft'){showPhoto(activePhoto-1);event.preventDefault();}
+    });
+
     // Optional media URLs are configured in site-config.js; no upload forms are
     // exposed to visitors. Empty URLs leave clear, presentable placeholders.
     const frame=document.getElementById('story-video-frame');
@@ -210,5 +238,20 @@
     }else{
       linkedIn?.addEventListener('click',ev=>{ev.preventDefault();message.textContent='LinkedIn profile link is not set yet. Add your URL to site-config.js.';});
     }
+    form?.addEventListener('submit',ev=>{
+      ev.preventDefault();
+      if(!config.contactEmail||!/^\S+@\S+\.\S+$/.test(config.contactEmail)) {
+        message.textContent='Contact email is not configured yet. Add your email address to site-config.js before publishing.';
+        return;
+      }
+      const data=new FormData(form);
+      const name=String(data.get('name')||'').trim();
+      const email=String(data.get('email')||'').trim();
+      const body=String(data.get('message')||'').trim();
+      const subject=encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const mailBody=encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${body}`);
+      message.textContent='Your email app should open with a draft. Please press Send there to actually send the message.';
+      window.location.href=`mailto:${config.contactEmail}?subject=${subject}&body=${mailBody}`;
+    });
   }
 })();
