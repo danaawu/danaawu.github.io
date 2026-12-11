@@ -405,3 +405,48 @@ main { flex:1; width:100%; }
 @media(max-width:950px){.m6-hero-grid{padding-inline:15px;gap:35px}.m6-direction-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.m6-topline{flex-direction:column;align-items:flex-start}.m6-topline>span{text-align:left}.m6-hero-grid,.m6-comparison,.m6-introduction,.m6-storyboard-row{grid-template-columns:1fr}.m6-hero-grid{padding:10px 0 36px}.m6-hero-art{max-width:440px;margin:0 auto}.m6-introduction .m6-lead{grid-row:auto}.m6-rollout-grid{grid-template-columns:1fr}.m6-section-heading{gap:12px;padding-top:34px}.m6-section-heading h3{font-size:26px}.m6-artwork-grid{gap:12px}.m6-artwork-grid figure{padding:6px}.m6-artwork-grid figcaption{font-size:11px;padding:9px 3px 3px}.m6-storyboard-row{max-width:480px}.m6-storyboard-row figure{max-width:420px}.m6-scenes article{grid-template-columns:1fr;gap:5px}.m6-direction-grid{gap:10px}.m6-direction-grid article{padding:20px 17px}.m6-direction-grid h4{font-size:23px}}
 @media(max-width:400px){.m6-direction-grid{grid-template-columns:1fr}.m6-artwork-grid{grid-template-columns:1fr;max-width:350px}}
+
+
+/* Photography & Videography — projects and Off the Path photo essay */
+.media-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1050px;margin:38px auto 0;}
+.media-category-card{display:flex;flex-direction:column;background:rgba(255,242,235,.9);padding:12px 12px 23px;box-shadow:0 15px 38px rgba(67,38,39,.2);text-decoration:none;color:#533332;text-align:center;transition:transform .22s ease,box-shadow .22s ease;}
+.media-category-card:hover,.media-category-card:focus-visible{transform:translateY(-5px);box-shadow:0 23px 43px rgba(67,38,39,.28);}
+.media-category-image{height:clamp(170px,26vw,310px);display:block;overflow:hidden;background:#d9aba8;}
+.media-category-image img{width:100%;height:100%;object-fit:cover;display:block;}
+.media-category-photo img{object-position:center 43%;}
+.media-category-number{display:block;font:600 .64rem var(--sans);letter-spacing:.24em;margin:19px 0 8px;color:#906961;}
+.media-category-title{display:block;font:700 clamp(1.85rem,3.5vw,3rem)/1.12 var(--display, var(--serif));letter-spacing:.025em;}
+.media-category-cta{display:block;font:600 .65rem var(--sans);letter-spacing:.13em;margin:16px 0 0;}
+.media-tabs{display:flex;justify-content:center;gap:12px;margin:22px auto 30px;}
+.media-tabs a{border:1px solid rgba(255,245,235,.66);background:rgba(255,243,232,.13);color:#fff7f3;text-decoration:none;text-align:center;min-width:142px;padding:11px 16px;font:600 .76rem var(--sans);letter-spacing:.18em;transition:background .2s,color .2s;}
+.media-tabs a.is-active,.media-tabs a:hover,.media-tabs a:focus-visible{background:#f8e8e3;color:#5d353b;}
+.single-project-grid{grid-template-columns:minmax(0,450px)!important;justify-content:center;margin-top:30px;}
+.photo-story-tile{overflow:hidden;}
+.photo-story-tile-link{display:block;color:inherit;text-decoration:none;padding-bottom:22px;}
+.photo-story-tile .project-image{aspect-ratio:4 / 3;overflow:hidden;}
+.photo-story-tile .project-image img{width:100%;height:100%;object-fit:cover;object-position:center 65%;display:block;}
+.photo-story-tile h3{margin-top:6px!important;font-size:clamp(1.8rem,3vw,2.8rem);}
+.photo-story-tile-kicker{font:600 .65rem var(--sans)!important;letter-spacing:.19em;margin:17px 0 5px!important;color:#845e5b!important;}
+.photo-story-tile .m6-view-cta{display:block;margin:20px 0 0;}
+.offpath-kicker{font:600 .68rem var(--sans);letter-spacing:.22em;color:#fff5f0;text-align:center;margin:17px 0 12px;}
+.offpath-actions{text-align:center;margin:20px auto 36px;}
+.offpath-case .m6-download{display:inline-flex;}
+.offpath-case .photography-gallery{margin-top:22px;}
+.offpath-essay{max-width:880px;margin:54px auto 20px;padding:45px clamp(22px,5vw,72px);background:rgba(255,242,235,.93);box-shadow:0 15px 38px rgba(76,39,44,.18);color:#593a3c;}
+.offpath-essay .offpath-kicker{color:#94656c;margin:0 0 12px;}
+.offpath-essay h3{font:700 clamp(2.1rem,4vw,3.6rem)/1.15 var(--display,var(--serif));margin:0 0 27px;text-align:center;}
+.offpath-essay p:not(.offpath-kicker){font:500 clamp(1rem,1.5vw,1.12rem)/1.9 var(--serif);margin:0 0 20px;}
+.offpath-essay .offpath-bottom-pdf{display:flex;max-width:max-content;margin:27px auto 0;color:#613c44;border-color:#ae8083;}
+.class-video-feature{max-width:990px;margin:25px auto;background:rgba(255,241,233,.92);padding:clamp(20px,3vw,38px);color:#613a40;box-shadow:0 18px 45px rgba(64,28,39,.2);}
+.class-video-topline{display:flex;justify-content:space-between;font:600 .66rem var(--sans);letter-spacing:.18em;color:#8d6a6e;gap:20px;}
+.class-video-feature h3{font:700 clamp(2.1rem,4vw,3.3rem)/1.12 var(--display,var(--serif));margin:22px 0 5px;text-align:center;}
+.class-video-feature>p{font:500 1rem/1.7 var(--serif);text-align:center;margin:0 0 25px;}
+.class-video-frame{position:relative;aspect-ratio:16 / 9;background:linear-gradient(145deg,#d9b6ad,#ac7c7e);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.class-video-frame video,.class-video-frame iframe{width:100%;height:100%;border:0;object-fit:contain;background:#211e24;}
+.class-video-placeholder{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;color:#fff8f3;padding:22px;font:500 .8rem/1.5 var(--sans);letter-spacing:.08em;}
+.class-video-placeholder strong{font-size:clamp(1.15rem,2.2vw,1.65rem);letter-spacing:.2em;}
+.class-video-placeholder .story-placeholder-play{font-size:2.8rem;}
+.class-video-placeholder[hidden]{display:none;}
+@media(max-width:700px){.media-category-grid{gap:15px;}.media-category-card{padding:7px 7px 17px;}.media-category-image{height:clamp(145px,37vw,240px);}.media-category-number{font-size:.54rem;letter-spacing:.11em;}.media-category-title{font-size:1.55rem;}.media-category-cta{font-size:.54rem;letter-spacing:.06em;}.media-tabs a{min-width:100px;font-size:.68rem;}.offpath-essay{margin-top:32px;padding:28px 20px;}.offpath-essay p:not(.offpath-kicker){font-size:1rem;}.class-video-topline{font-size:.55rem;}}
+@media(max-width:450px){.media-category-grid{grid-template-columns:1fr;max-width:350px;}.media-category-image{height:225px;}.media-category-title{font-size:2rem;}}
+@media(prefers-reduced-motion:reduce){.media-category-card{transition:none;}}

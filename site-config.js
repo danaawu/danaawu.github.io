@@ -3,8 +3,10 @@
 // The video may be a public YouTube URL or the relative path to an MP4 in assets/.
 // The infographics may be image URLs or relative paths to images in assets/.
 window.DANA_SITE_CONFIG = {
+  // Optional: upload your class montage to assets/videography/ and provide its URL here.
+  videographyVideoUrl: "",
   contactEmail: "",       // Example: "hello@yourdomain.com"
- linkedInUrl: "https://www.linkedin.com/in/danaawu/",
+  linkedInUrl: "",        // Example: "https://www.linkedin.com/in/yourprofile/"
 
   // DIGITAL STORY — in My Work > Digital Story
   digitalStoryVideoUrl: "",          // e.g. "https://youtu.be/VIDEO_ID" or "assets/digital-story.mp4"

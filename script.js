@@ -155,6 +155,19 @@
       else if(event.key==='ArrowLeft'){showPhoto(activePhoto-1);event.preventDefault();}
     });
 
+    // Class montage in the Videography tab; configured separately from Digital Story.
+    const montageFrame=document.getElementById('videography-video-frame');
+    const montagePlaceholder=document.getElementById('videography-video-placeholder');
+    const montageUrl=String(config.videographyVideoUrl||'').trim();
+    if(montageFrame && montageUrl && !/^javascript:/i.test(montageUrl)) {
+      const vid=document.createElement('video');
+      vid.controls=true;vid.playsInline=true;vid.preload='metadata';
+      vid.src=montageUrl;
+      vid.addEventListener('loadedmetadata',()=>{if(montagePlaceholder)montagePlaceholder.hidden=true;});
+      vid.addEventListener('error',()=>{vid.remove();if(montagePlaceholder)montagePlaceholder.hidden=false;});
+      montageFrame.appendChild(vid);
+    }
+
     // Optional media URLs are configured in site-config.js; no upload forms are
     // exposed to visitors. Empty URLs leave clear, presentable placeholders.
     const frame=document.getElementById('story-video-frame');
