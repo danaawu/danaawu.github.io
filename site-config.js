@@ -4,7 +4,7 @@
 // The infographics may be image URLs or relative paths to images in assets/.
 window.DANA_SITE_CONFIG = {
   contactEmail: "",       // Example: "hello@yourdomain.com"
-  linkedInUrl: "",        // Example: "https://www.linkedin.com/in/yourprofile/"
+ linkedInUrl: "https://www.linkedin.com/in/danaawu/",
 
   // DIGITAL STORY — in My Work > Digital Story
   digitalStoryVideoUrl: "",          // e.g. "https://youtu.be/VIDEO_ID" or "assets/digital-story.mp4"
