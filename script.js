@@ -222,27 +222,6 @@
     });
     if(config.showSecondInfographic===false)document.getElementById('story-infographic-grid')?.classList.add('is-single');
   }
-  if(page === 'about') {
-    const photoUpload=document.getElementById('about-photo-input');
-    const photo=document.getElementById('about-photo');
-    photoUpload?.addEventListener('change',event=>{
-      const file=event.target.files?.[0];if(!file)return;
-      if(!file.type.startsWith('image/')){flashNotice('Please select an image file.');return;}
-      const img=new Image();const url=URL.createObjectURL(file);
-      img.onload=()=>{
-        const scale=Math.min(1,960/img.width,960/img.height);
-        const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
-        canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-        const data=canvas.toDataURL('image/jpeg',.82);
-        photo.setAttribute('src',data);photo.style.display='block';
-        try{localStorage.setItem('dana-about-photo-v1',data);}catch(_){}
-        URL.revokeObjectURL(url);
-        flashNotice('Photo preview added. Choose SAVE PAGE FILE to export this page with the photo embedded in the HTML.');
-      };
-      img.onerror=()=>URL.revokeObjectURL(url);img.src=url;
-    });
-    try{const saved=localStorage.getItem('dana-about-photo-v1');if(saved){photo.setAttribute('src',saved);photo.style.display='block';}}catch(_){}
-  }
   if(page === 'contact') {
     const form = document.getElementById('contact-form');
     const message = document.getElementById('form-message');
