@@ -472,3 +472,28 @@ main { flex:1; width:100%; }
 .class-video-feature .class-video-after-note{font-size:.95rem;margin:19px 0 0;text-align:center;}
 @media(max-width:950px){.work-card-grid-three{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.work-card-grid-three,.video-project-grid{grid-template-columns:1fr;max-width:420px;gap:17px;}.video-project-tabs a{min-width:0;flex:1;font-size:.62rem;letter-spacing:.08em;padding:12px 8px;}}
+
+
+/* About Me: five-photo carousel in the original tilted Polaroid frame. */
+.about-photo-carousel {isolation:isolate; outline-offset:4px; background:#ebd2ca;}
+.about-photo-slide {
+  position:absolute; inset:0; z-index:1; overflow:hidden;
+  opacity:0; transform:scale(1.025);
+  transition:opacity .8s ease, transform 5.5s ease;
+  pointer-events:none;
+}
+.about-photo-slide.is-active {opacity:1; transform:scale(1); z-index:2;}
+.about-photo-slide img {position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:1;}
+.about-photo-slide.is-wide::before {content:"";position:absolute;inset:-18px;background:var(--slide-bg) center / cover;filter:blur(12px) brightness(.85);opacity:.85;}
+.about-photo-slide.is-wide img {object-fit:contain;}
+.about-photo-slide:nth-child(5) img {object-position:center 39%;}
+.about-photo-arrow {position:absolute;z-index:4;top:47%;transform:translateY(-50%);width:33px;height:42px;border:1px solid rgba(255,251,245,.75);background:rgba(65,37,42,.32);color:#fffdf9;font:400 30px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(7px);opacity:.35;transition:opacity .2s,background .2s;}
+.about-photo-prev{left:7px;}.about-photo-next{right:7px;}
+.about-photo-carousel:hover .about-photo-arrow,.about-photo-arrow:focus-visible {opacity:1;}
+.about-photo-arrow:hover {background:rgba(65,37,42,.58);}
+.about-photo-dots {position:absolute;z-index:4;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 11px;border-radius:20px;background:rgba(65,37,42,.33);backdrop-filter:blur(6px);}
+.about-photo-dot {width:8px;height:8px;padding:0;border:1px solid rgba(255,255,255,.94);border-radius:50%;background:transparent;cursor:pointer;transition:background .2s,transform .2s;}
+.about-photo-dot.is-active {background:#fffaf6;transform:scale(1.19);}
+.about-photo-dot:focus-visible,.about-photo-arrow:focus-visible {outline:2px solid white;outline-offset:3px;}
+@media(max-width:760px){.about-photo-arrow{width:27px;height:35px;font-size:26px;opacity:.75;}.about-photo-dots{gap:6px;bottom:7px;padding:5px 8px;}}
+@media(prefers-reduced-motion:reduce){.about-photo-slide,.about-photo-arrow,.about-photo-dot{transition:none;}}

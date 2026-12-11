@@ -112,6 +112,65 @@
 
   }
 
+  // About Me photo carousel: keep all five images inside the existing Polaroid.
+  if (page === 'about') {
+    const gallery = document.getElementById('about-photo-holder');
+    const slides = [...document.querySelectorAll('[data-about-slide]')];
+    const dots = [...document.querySelectorAll('[data-about-dot]')];
+    let current = 0;
+    let timer;
+    const goTo = (index) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === current);
+        dot.setAttribute('aria-current', String(i === current));
+      });
+    };
+    const stop = () => { window.clearInterval(timer); timer = undefined; };
+    const play = () => {
+      stop();
+      if (!prefersLessMotion && !document.hidden && !gallery.matches(':hover') && !gallery.contains(document.activeElement)) {
+        timer = window.setInterval(() => goTo(current + 1), 5200);
+      }
+    };
+    gallery.querySelectorAll('[data-about-direction]').forEach(button => {
+      button.addEventListener('click', () => {
+        goTo(current + (button.dataset.aboutDirection === 'next' ? 1 : -1));
+        play();
+      });
+    });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); play(); }));
+    gallery.addEventListener('mouseenter', stop);
+    gallery.addEventListener('mouseleave', play);
+    gallery.addEventListener('focusin', stop);
+    gallery.addEventListener('focusout', event => { if (!gallery.contains(event.relatedTarget)) play(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else play(); });
+    gallery.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(current + (event.key === 'ArrowRight' ? 1 : -1));
+        play();
+      }
+    });
+    let touchX = null;
+    gallery.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; stop(); }, {passive:true});
+    gallery.addEventListener('touchend', event => {
+      if (touchX !== null) {
+        const diff = event.changedTouches[0].clientX - touchX;
+        if (Math.abs(diff) > 42) goTo(current + (diff < 0 ? 1 : -1));
+      }
+      touchX = null;
+      play();
+    }, {passive:true});
+    goTo(0);
+    play();
+  }
+
   // The Work tabs use normal links and URLs, so they can be shared and reloaded.
   if(page === 'work') {
     const overview=document.getElementById('work-overview');

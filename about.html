@@ -36,7 +36,32 @@
   <section class="about-shell" aria-labelledby="about-heading">
     <div class="about-image-column">
       <div class="about-polaroid">
-        <div class="about-photo-holder" id="about-photo-holder" aria-label="Decorative blush organza illustration"></div>
+        <div class="about-photo-holder about-photo-carousel" id="about-photo-holder" role="region" aria-roledescription="carousel" aria-label="Five photos from Dana’s life" tabindex="0">
+          <div class="about-photo-slide is-active" data-about-slide="0" aria-hidden="false">
+            <img src="assets/about-gallery/about-pooh.webp" alt="A hug with Winnie the Pooh at a theme park" loading="eager" decoding="async">
+          </div>
+          <div class="about-photo-slide" data-about-slide="1" aria-hidden="true">
+            <img src="assets/about-gallery/about-korea-basketball.webp" alt="At a basketball game in South Korea" loading="lazy" decoding="async">
+          </div>
+          <div class="about-photo-slide is-wide" data-about-slide="2" aria-hidden="true" style="--slide-bg: url('assets/about-gallery/about-football-friends.webp')">
+            <img src="assets/about-gallery/about-football-friends.webp" alt="Friends posing together at a football game" loading="lazy" decoding="async">
+          </div>
+          <div class="about-photo-slide" data-about-slide="3" aria-hidden="true">
+            <img src="assets/about-gallery/about-star-wars.webp" alt="At a Star Wars themed attraction" loading="lazy" decoding="async">
+          </div>
+          <div class="about-photo-slide" data-about-slide="4" aria-hidden="true">
+            <img src="assets/about-gallery/about-beach.webp" alt="Smiling on the beach by the ocean" loading="lazy" decoding="async">
+          </div>
+          <button class="about-photo-arrow about-photo-prev" data-about-direction="prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="about-photo-arrow about-photo-next" data-about-direction="next" type="button" aria-label="Next photo">&#8250;</button>
+          <div class="about-photo-dots" aria-label="Choose a photo">
+            <button type="button" class="about-photo-dot is-active" data-about-dot="0" aria-label="Show photo 1 of 5" aria-current="true"></button>
+            <button type="button" class="about-photo-dot" data-about-dot="1" aria-label="Show photo 2 of 5" aria-current="false"></button>
+            <button type="button" class="about-photo-dot" data-about-dot="2" aria-label="Show photo 3 of 5" aria-current="false"></button>
+            <button type="button" class="about-photo-dot" data-about-dot="3" aria-label="Show photo 4 of 5" aria-current="false"></button>
+            <button type="button" class="about-photo-dot" data-about-dot="4" aria-label="Show photo 5 of 5" aria-current="false"></button>
+          </div>
+        </div>
         <span class="about-photo-signature">Dana Wu <span aria-hidden="true">♡</span></span>
       </div>
     </div>
