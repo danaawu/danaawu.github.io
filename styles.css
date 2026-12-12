@@ -610,3 +610,34 @@ body, button, input, textarea, select {font-family:var(--body-serif);}
  .work-card-name{font-size:clamp(24px,5vw,31px);}
  .about-lead{font-size:clamp(17px,3.7vw,22px);}
 }
+
+
+/* FINAL TYPE REFINEMENT — lighter upright editorial lettering, no italics */
+body, body * {
+  font-style: normal !important;
+}
+
+/* Larger Imbue headings: lighter, but not ultra-thin hairlines. */
+.site-logo, .inside-title, .home-title, .contact-title, .detail-heading,
+.work-heading, .m6-hero-copy h2, .writing-case-heading, .writing-art-num {
+  font-weight: 500 !important;
+}
+
+/* Smaller display headings stay clear without looking excessively bold. */
+.orbit-label, .work-card-name, .project-tile h3, .inspirations-button,
+.story-section-heading, .story-placeholder-title,
+.story-infographic-placeholder strong, .m6-hero-tagline,
+.m6-section-heading h3, .m6-comparison h4, .m6-direction-grid h4,
+.m6-rollout-grid h4, .m6-scenes h4, .m6-storyboard-row > div h4,
+.media-category-title, .offpath-essay h3, .class-video-feature h3,
+.video-project-tile h3, .writing-project-card h3,
+.writing-release-head h3, .writing-section-head h3, .send-button {
+  font-weight: 500 !important;
+}
+
+/* Preserve legibility of small non-display type. */
+.about-lead, .work-subtitle, .work-card-description, .detail-intro,
+.project-tile p, .m6-introduction .m6-lead, .m6-quote-band p,
+.writing-contact-note, .about-photo-signature {
+  font-weight: 500;
+}
