@@ -1,3 +1,9 @@
+/* Two-font editorial system: Imbue for display headings and Garet for body/UI.
+   Imbue: Google Fonts. Garet Book/Heavy: free web faces by Type Forward,
+   loaded from public CDN without bundling or redistributing font files. */
+@import url('https://fonts.googleapis.com/css2?family=Imbue:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.cdnfonts.com/css/garet');
+
 /* DANA WU — PEARLESCENT EDITORIAL PORTFOLIO */
 :root {
   --rose: #bd8988;
@@ -8,9 +14,9 @@
   --dark: #402e2b;
   --gold: #f9d6c4;
   --line: rgba(255,245,238,.74);
-  --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --body-serif: 'Lora', Georgia, serif;
-  --sans: Montserrat, 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Imbue', 'Bodoni MT', 'Times New Roman', serif;
+  --body-serif: 'Garet', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Garet', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -558,3 +564,49 @@ main { flex:1; width:100%; }
 @media(max-width:950px){.writing-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.writing-social-grid{grid-template-columns:1fr}.writing-social-card{max-width:800px;margin:0 auto;width:100%}}
 @media(max-width:620px){.writing-project-grid{grid-template-columns:1fr;max-width:440px;gap:19px}.writing-case-topline{font-size:.56rem;letter-spacing:.08em;align-items:flex-start}.writing-paper-masthead{font-size:.6rem;letter-spacing:.08em;flex-direction:column;gap:5px;margin-bottom:26px}.writing-case-heading{margin-top:22px}.writing-overview-notice{padding:16px}.writing-article-paper{padding:24px 20px}.writing-case-deck{font-size:1.07rem}.writing-social-card{padding:20px}.writing-fiction-notice{font-size:.87rem}.writing-article-body p{font-size:1.04rem;line-height:1.82}.writing-card-art{min-height:210px}}
 @media(prefers-reduced-motion:reduce){.writing-project-card{transition:none}}
+
+/* IMBUE × GARET — global legibility and editorial hierarchy */
+body, button, input, textarea, select {font-family:var(--body-serif);}
+/* At the screenshot's high display scale Imbue has thin hairlines; use its stronger weights. */
+.site-logo, .site-nav > a, .nav-work > a, .inside-title,
+.home-title, .orbit-label, .work-card-name, .detail-heading,
+.contact-title, .story-section-heading, .m6-hero-copy h2,
+.m6-hero-tagline, .m6-section-heading h3, .media-category-title,
+.writing-case-heading, .writing-project-card h3, .writing-release-head h3,
+.writing-section-head h3, .writing-art-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-optical-sizing: auto;
+}
+/* Garet in paragraphs, captions, menus, cards, and interactive fields. */
+.site-nav > a,.nav-work > a {font-family:var(--sans);font-size:clamp(14px,1.08vw,17px);font-weight:600;letter-spacing:.1em;}
+.site-logo{font-size:clamp(29px,3vw,46px);letter-spacing:.01em;}
+.home-title{font-size:clamp(74px,13.5vw,216px);letter-spacing:.012em;line-height:1.08;}
+.inside-title{letter-spacing:.01em;line-height:1.04;}
+.orbit-label{font-size:clamp(25px,2.7vw,37px);letter-spacing:.015em;}
+.work-card-name{font-size:clamp(25px,2.25vw,35px);letter-spacing:.018em;}
+.contact-title{font-size:clamp(86px,10vw,166px);letter-spacing:.002em;}
+.work-card-description,.about-lead,.work-subtitle,.detail-intro,
+.story-text-panel p,.m6-hero-description,.m6-section-intro,
+.writing-case-deck,.writing-article-body p,.writing-project-card p {
+  font-family:var(--body-serif);font-weight:500;
+  letter-spacing:0; 
+}
+.about-lead{font-size:clamp(18px,1.8vw,26px);line-height:1.55;max-width:790px;}
+.work-subtitle{font-size:clamp(17px,1.55vw,23px);line-height:1.55;}
+.work-card-description{font-size:clamp(15px,1.28vw,19px);line-height:1.5;}
+.detail-intro{font-size:clamp(18px,1.7vw,26px);line-height:1.5;}
+.interests-heading {font-family:var(--sans);font-size:clamp(13px,1.18vw,17px);font-weight:600;letter-spacing:.17em;}
+.interest span {font-family:var(--sans);font-size:clamp(11px,1.06vw,15px);font-weight:600;letter-spacing:.035em;}
+.contact-form input,.contact-form textarea,.send-button,.linkedin-label,
+.nav-work .work-dropdown a {font-family:var(--sans);}
+.contact-form input,.contact-form textarea {font-size:clamp(15px,1.45vw,22px);font-weight:600;letter-spacing:.11em;}
+.send-button{font-size:clamp(15px,1.3vw,20px);letter-spacing:.13em;}
+/* Keep small-screen headings neatly within their existing editorial columns. */
+@media (max-width:760px){
+ .home-title{font-size:clamp(69px,13vw,106px);}
+ .contact-title{font-size:clamp(62px,12vw,98px);}
+ .site-nav > a,.nav-work > a{font-size:15px;letter-spacing:.08em;}
+ .work-card-name{font-size:clamp(24px,5vw,31px);}
+ .about-lead{font-size:clamp(17px,3.7vw,22px);}
+}
