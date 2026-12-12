@@ -132,6 +132,7 @@
       const match=detailViews.find(s=>s.dataset.detailView===slug);
       overview.hidden=!!match;
       if(slug!=='class-montage')document.querySelector('#videography-video-frame video')?.pause();
+      if(slug!=='digital-story')document.querySelector('#story-video-frame video')?.pause();
       detailViews.forEach(s=>{s.hidden=s!==match;});
       if(match)document.title=`${match.querySelector('h2')?.textContent||'Work'} · Dana Wu`;
       else document.title='My Work · Dana Wu';
@@ -196,7 +197,7 @@
       } catch(_) {}
       return '';
     }
-    if(frame&&videoUrl) {
+    if(frame&&videoUrl&&!frame.querySelector('video, iframe')) {
       const id=youtubeId(videoUrl);
       const safeId=/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
       if(safeId) {
@@ -210,7 +211,7 @@
       }else if(!/^javascript:/i.test(videoUrl)){
         const video=document.createElement('video');
         video.controls=true;video.playsInline=true;video.preload='metadata';
-        video.poster='assets/organza-placeholder.webp';
+        video.poster='assets/digital-story/motherhood-documentary-poster.jpg';
         video.src=videoUrl;
         video.addEventListener('loadedmetadata',()=>{videoPlaceholder.hidden=true;});
         video.addEventListener('error',()=>{video.remove();videoPlaceholder.hidden=false;});

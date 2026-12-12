@@ -766,3 +766,6 @@ body, body * {
 .story-research-sources a { color:#69475e; text-decoration:underline; text-underline-offset:3px; }
 .story-research-sources a:hover,.story-research-sources a:focus-visible { color:#8f5270; }
 .story-research-sources cite { font-style:normal; }
+
+/* Documentary plays in the same clean, contained video format as the montage. */
+.story-video-frame video {object-fit:contain;}

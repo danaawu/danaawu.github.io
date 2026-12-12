@@ -10,7 +10,7 @@ window.DANA_SITE_CONFIG = {
   linkedInUrl: "https://www.linkedin.com/in/danaawu",
 
   // DIGITAL STORY — in My Work > Photos and Videos > Videos > Digital Story
-  digitalStoryVideoUrl: "assets/digital-story/motherhood-documentary.mp4",  // Upload this exact file to GitHub to activate the player
+  digitalStoryVideoUrl: "assets/digital-story/motherhood-documentary.mp4",  // Included in this website; no separate upload required
   digitalStoryInfographic1: "assets/digital-story/the-journey-to-motherhood.webp",
   digitalStoryInfographic2: "",      // e.g. "assets/infographic-2.png"
   showSecondInfographic: false       // change to true when adding a second infographic
