@@ -703,3 +703,65 @@ body, body * {
   .site-nav > a.is-current,
   .nav-work > a.is-current { opacity: 1; }
 }
+
+
+/* Digital Story: first infographic in full portrait proportions, with written citations. */
+#story-infographic-1 .story-infographic-image {
+  aspect-ratio: auto;
+  min-height: 0;
+  display: block;
+  background: #fcebe3;
+}
+#story-infographic-1 .story-infographic-image img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.story-infographic-references {
+  max-width: 780px;
+  margin: 28px auto 0;
+  padding: clamp(20px,3vw,36px);
+  background: rgba(255, 245, 237, .92);
+  color: #4e3938;
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: 0 15px 35px rgba(74,36,43,.13);
+}
+.story-infographic-references h4 {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .17em;
+  margin: 0 0 18px;
+}
+.story-infographic-references ol {
+  margin: 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 13px;
+}
+.story-infographic-references li {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(13px,1.2vw,15px);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.story-infographic-references a {
+  color: #725457;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.story-infographic-references a:hover,
+.story-infographic-references a:focus-visible { color: #302e3d; }
+.story-infographic-references cite { font-style: normal; }
+@media(max-width:600px) {
+  .story-infographic-references { padding: 20px 17px; }
+  .story-infographic-references ol { padding-left: 19px; }
+}
+
+/* Hide loaded-media placeholders reliably when JavaScript sets hidden. */
+.story-infographic-placeholder[hidden],
+.story-video-placeholder[hidden],
+.class-video-placeholder[hidden] { display: none !important; }

@@ -5,12 +5,13 @@
 window.DANA_SITE_CONFIG = {
   // Optional: upload your class montage to assets/videography/ and provide its URL here.
   videographyVideoUrl: "assets/videography/class-montage.mp4",
-  contactEmail: "",       // Example: "hello@yourdomain.com"
-  linkedInUrl: "",        // Example: "https://www.linkedin.com/in/yourprofile/"
+  // Contact form endpoint and LinkedIn URL previously supplied by the site owner.
+  formspreeEndpoint: "https://formspree.io/f/mpprpoww",
+  linkedInUrl: "https://www.linkedin.com/in/danaawu",
 
   // DIGITAL STORY — in My Work > Photos and Videos > Videos > Digital Story
   digitalStoryVideoUrl: "",          // e.g. "https://youtu.be/VIDEO_ID" or "assets/digital-story.mp4"
-  digitalStoryInfographic1: "",      // e.g. "assets/infographic-1.png"
+  digitalStoryInfographic1: "assets/digital-story/the-journey-to-motherhood.webp",
   digitalStoryInfographic2: "",      // e.g. "assets/infographic-2.png"
-  showSecondInfographic: true         // change to false to show only infographic 1
+  showSecondInfographic: false       // change to true when adding a second infographic
 };

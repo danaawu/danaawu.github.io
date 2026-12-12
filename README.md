@@ -1,27 +1,39 @@
-# Dana Wu portfolio — Videos update
+# Dana Wu | Editorial Portfolio — Complete Website
 
-This edition preserves the approved editorial website and changes the Work structure to:
+This is the consolidated static website for GitHub Pages. The public website address is `https://danaawu.github.io` once published from the repository `danaawu/danaawu.github.io`.
 
-- Photography & Videography → Photos → Off the Path (12 images, original essay text, PDF)
-- Photography & Videography → Videos → Class Montage (playable class video)
-- Photography & Videography → Videos → Digital Story (film, editable text, 1–2 infographics)
-- Advertising Creative → M6 Travel Club case study (unchanged)
-- Writing and Inspiration(s) (unchanged)
+## Included pages and features
 
-The standalone Digital Story card was moved from the Work home screen, not duplicated.
+- **Home:** editorial design, rotating Polaroid links, About Me headshot, matching organza-style My Work and Contact cards, and flying envelope illustration. No runway opening animation.
+- **About Me:** five-photo carousel (beach photo first), and six interests including Fashion.
+- **Work → Photography & Videography → Photos → Off the Path:** photo essay, 12-photo gallery, and PDF.
+- **Work → Photography & Videography → Videos → Class Montage:** included playable MP4.
+- **Work → Photography & Videography → Videos → Digital Story:** film placeholder, editable story text, 'The Journey to Motherhood' infographic with three full clickable citations, plus an optional second infographic slot.
+- **Work → Advertising Creative:** M6 Travel Club case study (single project).
+- **Work → Writing:** three separate fictional classroom writing pieces, labeled as fictional.
+- **Contact:** form set to the previously provided Formspree endpoint, LinkedIn link, and feedback messages.
+- Imbue + Garet fonts; upright, softer typography and consistent Work navigation on all pages.
 
-## Publishing to GitHub Pages
+## Publish to GitHub Pages
 
-Upload the **contents** of the update ZIP to the root of your `danaawu.github.io` repository using **Add file → Upload files**. Existing HTML/CSS/JS/config files are replaced; the `assets/videography` directory adds the class video and poster. Commit the changes. Keep the `assets` folder structure intact. Refresh your published site with Ctrl+Shift+R.
+1. Extract the complete ZIP.
+2. Open `https://github.com/danaawu/danaawu.github.io` and select **Add file → Upload files**.
+3. Upload **everything inside the extracted folder**, including the `assets` subfolders, to the repository root. Do not upload the ZIP itself.
+4. Commit changes. In Settings → Pages, ensure **Deploy from a branch** with `main` and `/(root)`.
+5. Open `https://danaawu.github.io` and press Ctrl+Shift+R to see the newest version.
 
-The supplied 47-second class montage is converted to a browser-friendly 720p H.264/AAC MP4 (~9 MB). The original video remains unchanged on your device.
+## If you only want to install this latest change
 
-## Editing Digital Story later
+Use `Dana_Wu_Digital_Story_Infographic_And_Contact_Update.zip` instead: it contains `work.html`, `contact.html`, `site-config.js`, `script.js`, `styles.css`, and `assets/digital-story/the-journey-to-motherhood.webp`. Upload the contents, preserving the directory structure.
 
-Edit the `digitalStoryVideoUrl`, `digitalStoryInfographic1`, `digitalStoryInfographic2`, and `showSecondInfographic` values in `site-config.js`; upload the referenced media to `assets` and commit. Text can also be edited with the website editing tools.
+## Digital Story content still needed
 
-Note: Video content is published publicly on GitHub Pages. Only publish footage and sound you have rights to share.
+Edit **Digital Story** text using **EDIT TEXT → SAVE PAGE FILE** on the Work page, then replace the exported `work.html` in GitHub. Or edit `work.html` directly.
 
-## Navigation label
+To publish a film, place an MP4 in `assets/digital-story/` (or use a YouTube link) and update `digitalStoryVideoUrl` in `site-config.js`. The included first infographic is fully set up. If adding a second infographic in future, put it in `assets/digital-story/`, set `digitalStoryInfographic2` to that file, and change `showSecondInfographic` to `true`.
 
-The upper-right WORK dropdown reads “Photography & Videography” on all four pages. The internal category choices remain Photos and Videos.
+## Contact setup
+
+The form is already wired to `https://formspree.io/f/mpprpoww` as previously supplied. It submits via an HTML form, with AJAX feedback when JavaScript is available. The LinkedIn URL is set to `https://www.linkedin.com/in/danaawu`. The Formspree account must be activated and capable of receiving messages. **Test the published form by sending one message and verifying delivery**; this package cannot confirm email delivery from the service. Avoid uploading credentials to your public GitHub repository.
+
+The other project content is unchanged.

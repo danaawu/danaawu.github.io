@@ -273,7 +273,7 @@
       if(!asset||/^javascript:/i.test(asset))return;
       const stage=card.querySelector('.story-infographic-image');
       const img=document.createElement('img');
-      img.alt=`Digital story infographic ${index}`;
+      img.alt=index===1?'The Journey to Motherhood infographic on infertility prevalence, fertility treatment, and preterm twin births':`Digital story infographic ${index}`;
       img.loading='lazy';
       img.addEventListener('load',()=>{stage.querySelector('.story-infographic-placeholder').hidden=true;});
       img.addEventListener('error',()=>{img.remove();});
@@ -290,20 +290,31 @@
     }else{
       linkedIn?.addEventListener('click',ev=>{ev.preventDefault();message.textContent='LinkedIn profile link is not set yet. Add your URL to site-config.js.';});
     }
-    form?.addEventListener('submit',ev=>{
+    form?.addEventListener('submit', async ev=>{
       ev.preventDefault();
-      if(!config.contactEmail||!/^\S+@\S+\.\S+$/.test(config.contactEmail)) {
-        message.textContent='Contact email is not configured yet. Add your email address to site-config.js before publishing.';
+      if(!form.reportValidity()) return;
+      const endpoint=String(config.formspreeEndpoint||form.action||'').trim();
+      if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) {
+        message.textContent='The contact form has not been configured yet.';
         return;
       }
-      const data=new FormData(form);
-      const name=String(data.get('name')||'').trim();
-      const email=String(data.get('email')||'').trim();
-      const body=String(data.get('message')||'').trim();
-      const subject=encodeURIComponent(`Portfolio inquiry from ${name}`);
-      const mailBody=encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${body}`);
-      message.textContent='Your email app should open with a draft. Please press Send there to actually send the message.';
-      window.location.href=`mailto:${config.contactEmail}?subject=${subject}&body=${mailBody}`;
+      const button=form.querySelector('[type="submit"]');
+      if(button) button.disabled=true;
+      message.textContent='Sending your message…';
+      try {
+        const response=await fetch(endpoint,{
+          method:'POST',
+          body:new FormData(form),
+          headers:{'Accept':'application/json'}
+        });
+        if(!response.ok) throw new Error('Unable to submit the form');
+        message.textContent='Thank you! Your message was sent.';
+        form.reset();
+      } catch(error) {
+        message.textContent='Your message could not be sent. Please try again shortly.';
+      } finally {
+        if(button) button.disabled=false;
+      }
     });
   }
 })();
