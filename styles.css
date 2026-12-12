@@ -95,6 +95,8 @@ main { flex:1; width:100%; }
 .interests-heading {display:flex;align-items:center;gap:24px;width:85%;margin:0 auto 15px;text-align:center;font:600 clamp(17px,1.65vw,25px) var(--display);letter-spacing:.12em;}
 .interests-heading::before,.interests-heading::after {content:'';height:1px;background:var(--line);flex:1;}
 .interests-grid {display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:auto;gap:8px;}
+/* Six interests displayed as two neat rows without squeezing the serif labels. */
+.interests-grid.six-interests {grid-template-columns:repeat(3,minmax(0,1fr));max-width:630px;column-gap:12px;row-gap:16px;}
 .interest{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;}
 .interest svg{width:clamp(30px,3vw,44px);height:clamp(30px,3vw,44px);stroke:#fff4ee;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;fill:none;}
 .interest span{font:600 clamp(12px,1.15vw,17px) var(--body-serif);letter-spacing:.05em;}
@@ -222,6 +224,7 @@ main { flex:1; width:100%; }
  .work-card-arrow {font-size:25px;}
  .inspirations-button {min-width:235px;font-size:15px;}
  .interests-grid {gap:1px;}
+ .interests-grid.six-interests {column-gap:3px;row-gap:12px;}
  .interest span {font-size:10px;}
  .contact-title {font-size:70px;}
  .contact-form {padding:15px;}
