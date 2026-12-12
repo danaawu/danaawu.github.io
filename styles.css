@@ -662,3 +662,44 @@ body, body * {
   object-fit: contain;
   filter: drop-shadow(0 2px 2px rgba(255,250,245,.60));
 }
+
+
+/* SOFT EDITORIAL NAVIGATION — apply on all four pages.
+   Lower text opacity and reduce visual weight while preserving legibility
+   for the active link, menu interactions and keyboard focus. */
+.site-nav > a,
+.nav-work > a {
+  font-weight: 500;
+  opacity: .74;
+  transition: opacity .22s ease;
+}
+.site-nav > a.is-current,
+.nav-work > a.is-current {
+  opacity: .92;
+}
+.site-nav > a:hover,
+.site-nav > a:focus-visible,
+.nav-work > a:hover,
+.nav-work > a:focus-visible {
+  opacity: 1;
+}
+.site-nav > a.is-current::after,
+.nav-work > a.is-current::after {
+  background: rgba(255, 239, 229, .68);
+}
+.work-dropdown-toggle {
+  opacity: .74;
+  transition: opacity .22s ease;
+}
+.work-dropdown-toggle:hover,
+.work-dropdown-toggle:focus-visible,
+.nav-work.is-open .work-dropdown-toggle {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .site-nav > a,
+  .nav-work > a,
+  .work-dropdown-toggle { opacity: .88; }
+  .site-nav > a.is-current,
+  .nav-work > a.is-current { opacity: 1; }
+}
