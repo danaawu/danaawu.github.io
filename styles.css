@@ -641,3 +641,24 @@ body, body * {
 .writing-contact-note, .about-photo-signature {
   font-weight: 500;
 }
+
+
+/* Match the homepage Work and Contact Polaroid photo panels to the Work page's category cards. */
+.orbit-photo--organza {
+  background-image: url('assets/organza-placeholder.webp');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.orbit-photo--contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orbit-mail-art {
+  display: block;
+  width: 84%;
+  max-height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(255,250,245,.60));
+}
