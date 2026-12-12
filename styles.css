@@ -765,3 +765,14 @@ body, body * {
 .story-infographic-placeholder[hidden],
 .story-video-placeholder[hidden],
 .class-video-placeholder[hidden] { display: none !important; }
+
+/* Cited documentary background on Digital Story page */
+.story-text-panel .story-reference-link { font-family:var(--sans); font-size:.72em; font-weight:600; color:#74516a; text-decoration:underline; text-underline-offset:.12em; }
+.story-research-sources { margin-top:18px; padding:20px clamp(18px,3vw,36px); border:1px solid rgba(255,240,232,.6); background:rgba(255,239,231,.94); color:#533b39; box-shadow:0 10px 24px rgba(69,30,34,.12); }
+.story-research-sources h4 { font:600 12px/1.4 var(--sans); font-style:normal; letter-spacing:.19em; margin:0 0 10px; }
+.story-research-sources ol { padding-left:23px; margin:0; }
+.story-research-sources li { margin-bottom:11px; font:500 clamp(13px,1.1vw,15px)/1.7 var(--sans); overflow-wrap:anywhere; }
+.story-research-sources li:last-child { margin-bottom:0; }
+.story-research-sources a { color:#69475e; text-decoration:underline; text-underline-offset:3px; }
+.story-research-sources a:hover,.story-research-sources a:focus-visible { color:#8f5270; }
+.story-research-sources cite { font-style:normal; }
