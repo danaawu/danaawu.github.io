@@ -497,3 +497,61 @@ main { flex:1; width:100%; }
 .about-photo-dot:focus-visible,.about-photo-arrow:focus-visible {outline:2px solid white;outline-offset:3px;}
 @media(max-width:760px){.about-photo-arrow{width:27px;height:35px;font-size:26px;opacity:.75;}.about-photo-dots{gap:6px;bottom:7px;padding:5px 8px;}}
 @media(prefers-reduced-motion:reduce){.about-photo-slide,.about-photo-arrow,.about-photo-dot{transition:none;}}
+
+
+/* Writing portfolio — fictional classroom pieces, displayed as editorial HTML rather than PDFs. */
+.writing-overview .detail-intro{margin-bottom:18px}
+.writing-overview-notice{max-width:1030px;margin:0 auto 32px;padding:17px 22px;border:1px solid rgba(255,246,238,.72);background:rgba(87,52,53,.32);border-radius:3px;color:#fff8f2}
+.writing-overview-notice>strong{display:block;font:700 .72rem/1.5 var(--sans);letter-spacing:.18em;margin-bottom:8px}
+.writing-overview-notice p{font:500 1.02rem/1.68 var(--body-serif);margin:0}
+.writing-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1230px;margin:0 auto 52px}
+.writing-project-card{background:rgba(255,242,234,.94);box-shadow:0 14px 38px rgba(63,34,38,.21);color:#49332f;padding:13px 13px 24px;min-width:0;transition:transform .2s ease,box-shadow .2s ease}
+.writing-project-card:hover,.writing-project-card:focus-within{transform:translateY(-5px);box-shadow:0 20px 44px rgba(63,34,38,.3)}
+.writing-project-card>a{display:flex;flex-direction:column;text-align:left;height:100%;color:inherit;text-decoration:none}
+.writing-card-art{min-height:230px;display:flex;flex-direction:column;padding:22px;background:linear-gradient(135deg,#dfb9b2,#c89193 55%,#d7aba2);color:#fff8f0;position:relative;overflow:hidden}
+.writing-project-card:nth-child(2) .writing-card-art{background:linear-gradient(135deg,#c9a5a4,#a46a78 55%,#d1a3a0)}
+.writing-project-card:nth-child(3) .writing-card-art{background:linear-gradient(135deg,#d5b5a7,#a6817a 55%,#d7ae9f)}
+.writing-card-art::after{content:'✦';font:400 100px/1 var(--display);opacity:.1;position:absolute;right:16px;bottom:13px}
+.writing-art-top{font:700 .6rem/1.4 var(--sans);letter-spacing:.14em;display:flex;justify-content:space-between;gap:8px}
+.writing-art-num{font:700 clamp(4.5rem,7vw,7.2rem)/1.1 var(--display);letter-spacing:-.065em;margin:auto 0 6px}
+.writing-art-line{display:block;width:100%;height:1px;background:rgba(255,248,239,.72)}
+.writing-art-bottom{font:700 .62rem/1.5 var(--sans);letter-spacing:.18em;margin-top:10px}
+.writing-card-kicker{font:700 .65rem/1.5 var(--sans);letter-spacing:.115em;color:#7d5351;padding:19px 11px 0}
+.writing-project-card h3{font:700 clamp(1.45rem,2.5vw,2.1rem)/1.18 var(--display);letter-spacing:-.025em;padding:0 11px;margin:9px 0 7px;text-wrap:balance}
+.writing-project-card p{font:500 1.03rem/1.55 var(--body-serif);padding:0 11px;margin:0 0 18px;flex:1}
+.writing-card-cta{font:700 .67rem/1.5 var(--sans);letter-spacing:.11em;margin:0 11px;display:flex;justify-content:space-between;gap:8px;border-top:1px solid #c99e97;padding-top:15px}
+.writing-article-view{padding-bottom:70px}
+.writing-case-shell{max-width:1100px;margin:0 auto}
+.writing-case-topline{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;border-top:1px solid rgba(255,249,242,.68);border-bottom:1px solid rgba(255,249,242,.68);font:700 .7rem/1.5 var(--sans);letter-spacing:.15em}
+.writing-case-heading{font:700 clamp(3rem,6.7vw,6.3rem)/1.07 var(--display);letter-spacing:-.045em;margin:27px 0 15px;color:#fff8f0;text-wrap:balance}
+.writing-case-deck{font:500 clamp(1.1rem,2.1vw,1.45rem)/1.55 var(--body-serif);margin:0 0 26px;color:#fff7ef}
+.writing-fiction-notice{font:500 .95rem/1.7 var(--body-serif);padding:16px 22px;background:rgba(80,47,53,.5);border-left:4px solid rgba(255,243,234,.9);margin:0 0 17px}
+.writing-fiction-notice strong{font:700 .78rem var(--sans);letter-spacing:.055em}
+.writing-byline{font:700 .66rem/1.6 var(--sans);letter-spacing:.16em;margin:20px 0 22px;color:#fff6f0}
+.writing-byline span{margin:0 10px}
+.writing-article-paper{background:#fff7f0;color:#342c29;border:1px solid rgba(255,255,255,.75);padding:clamp(23px,5vw,70px);box-shadow:0 14px 44px rgba(53,24,29,.18)}
+.writing-paper-masthead{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #c79d95;padding-bottom:17px;margin-bottom:38px;color:#835e58;font:700 .7rem/1.5 var(--sans);letter-spacing:.18em}
+.writing-article-body{max-width:790px;margin:0 auto}
+.writing-article-body p{font:500 clamp(1.05rem,1.65vw,1.25rem)/1.9 var(--body-serif);margin:0 0 1.5em}
+.writing-article-body p:last-child{margin-bottom:0}
+.writing-release-head{max-width:790px;margin:0 auto 33px;border-bottom:1px solid #d1b3aa;padding-bottom:27px}
+.writing-release-head>p:first-child{font:700 .7rem/1.6 var(--sans);letter-spacing:.13em;color:#795851;margin:0 0 17px}
+.writing-release-head h3{font:700 clamp(1.85rem,3.3vw,3rem)/1.21 var(--display);margin:0 0 17px;color:#352d2c}
+.writing-release-head>p:last-child{font:500 1.15rem/1.6 var(--body-serif);margin:0}
+.writing-contact-note{border-top:1px solid #d7b3a7;padding-top:20px;margin:36px auto 0;max-width:790px;font:italic 500 .87rem/1.6 var(--body-serif);color:#6e5651}
+.writing-social-section{margin:55px 0 45px}
+.writing-section-head{text-align:center;margin-bottom:27px}
+.writing-section-head>span{font:700 .72rem var(--sans);letter-spacing:.16em}
+.writing-section-head h3{font:700 clamp(2.1rem,4vw,3.5rem)/1.2 var(--display);margin:10px 0}
+.writing-section-head p{font:500 1.05rem/1.6 var(--body-serif);margin:0}
+.writing-social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.writing-social-card{background:rgba(255,248,240,.95);color:#3f3130;padding:25px 23px;box-shadow:0 10px 35px rgba(58,29,33,.16);min-width:0}
+.writing-social-num{display:block;font:700 .68rem/1.5 var(--sans);letter-spacing:.12em;color:#936666;border-bottom:1px solid #d0a8a1;padding-bottom:13px;margin-bottom:21px}
+.writing-social-card p{font:500 .95rem/1.7 var(--body-serif);overflow-wrap:anywhere;margin:0 0 18px}
+.writing-social-card p:last-child{margin-bottom:0}
+.writing-case-endnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,246,239,.75);margin:48px 0 0;padding-top:26px}
+.writing-case-endnav a{font:700 .68rem/1.5 var(--sans);letter-spacing:.13em;text-decoration:none}
+.writing-case-endnav a:hover{text-decoration:underline}
+@media(max-width:950px){.writing-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.writing-social-grid{grid-template-columns:1fr}.writing-social-card{max-width:800px;margin:0 auto;width:100%}}
+@media(max-width:620px){.writing-project-grid{grid-template-columns:1fr;max-width:440px;gap:19px}.writing-case-topline{font-size:.56rem;letter-spacing:.08em;align-items:flex-start}.writing-paper-masthead{font-size:.6rem;letter-spacing:.08em;flex-direction:column;gap:5px;margin-bottom:26px}.writing-case-heading{margin-top:22px}.writing-overview-notice{padding:16px}.writing-article-paper{padding:24px 20px}.writing-case-deck{font-size:1.07rem}.writing-social-card{padding:20px}.writing-fiction-notice{font-size:.87rem}.writing-article-body p{font-size:1.04rem;line-height:1.82}.writing-card-art{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.writing-project-card{transition:none}}
