@@ -1,4 +1,4 @@
-/* Dana Wu portfolio — accessible navigation, carousel, editable copy. */
+/* Dana Wu portfolio — accessible navigation, galleries and carousels. */
 (() => {
   'use strict';
   const page = document.body.dataset.page;
@@ -28,54 +28,6 @@
       workWrap?.classList.remove('is-open'); workButton?.setAttribute('aria-expanded','false');
       menu?.classList.remove('is-open'); menuButton?.setAttribute('aria-expanded','false');
     }
-  });
-
-  // Editing: edits autosave in this browser; "SAVE PAGE FILE" exports a publishable HTML page.
-  const editables = [...document.querySelectorAll('[data-edit-id]')];
-  const editPrefix='dana-wu-draft-v2:';
-  editables.forEach(el => {
-    const key = editPrefix + el.dataset.editId;
-    try { const text = window.localStorage.getItem(key); if (text !== null) el.textContent = text; } catch (_) {}
-    el.addEventListener('input', () => { try { localStorage.setItem(key, el.textContent); } catch (_){} });
-  });
-  let editMode = false;
-  const editButton = document.getElementById('edit-text-toggle');
-  const notice = document.getElementById('editor-notice');
-  let noticeTimeout;
-  function flashNotice(text) {
-    if(!notice) return;
-    notice.textContent=text;notice.hidden=false;
-    clearTimeout(noticeTimeout);
-    noticeTimeout=setTimeout(() => {notice.hidden=true;}, 6500);
-  }
-  editButton?.addEventListener('click', () => {
-    editMode = !editMode; document.body.classList.toggle('editing-mode',editMode);
-    editables.forEach(el => { el.contentEditable = String(editMode); el.spellcheck = editMode; });
-    editButton.setAttribute('aria-pressed',String(editMode));
-    editButton.textContent = editMode ? '✓ FINISH EDITING' : '✎ EDIT TEXT';
-    flashNotice(editMode ? 'Click any outlined text to edit it. Your changes save in this browser; choose SAVE PAGE FILE to download a publishable HTML copy.' : 'Text editing is off. Your changes are still saved in this browser.');
-  });
-  document.getElementById('export-page-button')?.addEventListener('click', () => {
-    const clone = document.documentElement.cloneNode(true);
-    clone.querySelector('body')?.classList.remove('editing-mode');
-    clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-    // Persist user-visible edited text rather than only its localStorage value.
-    clone.querySelectorAll('[data-edit-id]').forEach(el => {
-      const live = document.querySelector(`[data-edit-id="${el.dataset.editId}"]`);
-      if(live) el.textContent=live.textContent;
-    });
-    // Export About Me photo if one was uploaded as a browser preview.
-    const photo = document.getElementById('about-photo');
-    if(photo && photo.getAttribute('src')?.startsWith('data:')) {
-      const inClone=clone.querySelector('#about-photo');
-      if (inClone) {inClone.setAttribute('src',photo.getAttribute('src'));inClone.removeAttribute('onerror');inClone.removeAttribute('style');}
-    }
-    let markup = '<!doctype html>\n' + clone.outerHTML;
-    const blob = new Blob([markup], {type:'text/html;charset=utf-8'});
-    const url=URL.createObjectURL(blob), a=document.createElement('a');
-    a.href=url; a.download=(location.pathname.split('/').pop()||'index.html');document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
-    flashNotice('Saved this page as HTML. Replace the corresponding HTML file in your website folder before publishing. Keep the assets, styles.css, script.js and site-config.js files together.');
   });
 
   // Homepage orbit: one front card, two behind it on the same rotating ring.
